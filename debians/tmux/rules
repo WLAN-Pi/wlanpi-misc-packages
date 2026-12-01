@@ -1,0 +1,26 @@
+#!/usr/bin/make -f
+
+export DEB_BUILD_MAINT_OPTIONS=hardening=+all
+
+ifeq ($(DEB_HOST_ARCH_OS),linux)
+enable_jemalloc = --enable-jemalloc
+enable_systemd  = --enable-systemd
+endif
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	dh_auto_configure --			\
+		$(enable_jemalloc)		\
+		--enable-sixel			\
+		$(enable_systemd)
+
+# The changelog here starts at Debian's 3.8-1. Trimming NEWS to match it
+# would drop the notice to restart tmux after the upgrade.
+override_dh_installchangelogs:
+	dh_installchangelogs --no-trim
+
+execute_after_dh_auto_install:
+	install -D -m 644 debian/shells \
+		$(CURDIR)/debian/tmux/usr/share/debianutils/shells.d/tmux

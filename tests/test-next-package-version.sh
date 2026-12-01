@@ -41,6 +41,11 @@ expect "3.21-2wlanpi1" "3.21" "3.21+wlanpi-1"
 expect "2:2.12-3wlanpi1" "2.12" "2:2.12+wlanpi-1"
 expect "1.20260702-1wlanpi1" "1.20260702" "1.20260702+wlanpi-1"
 expect "1.20260702-1wlanpi1" "1.20260801" "1.20260801+wlanpi-1"
+# A letter release needs package_version set with a dot (tmux 3.8a as 3.8.a)
+expect "3.8+wlanpi-2" "3.8a" "<error>"
+expect "3.8+wlanpi-2" "3.8.a" "3.8.a+wlanpi-1"
+expect "3.8.a+wlanpi-1" "3.8.b" "3.8.b+wlanpi-1"
+expect "3.8.b+wlanpi-1" "3.9" "3.9+wlanpi-1"
 # Errors
 expect "3.21+wlanpi-2" "3.20" "<error>"
 expect "3.21-2wlanpi1" "3.20" "<error>"
@@ -55,5 +60,6 @@ sorts "2:2.12+wlanpi-1" gt "2:2.12-3+deb13u1"
 sorts "2.2.2+wlanpi-1" lt "2.2.3-1"
 sorts "2.2.2+wlanpi-1" lt "2.2.2.1-1"
 sorts "6.17+wlanpi-1" lt "6.18~rc1-1"
+sorts "3.8.a+wlanpi-1" gt "3.8a-1"
 
 exit "${fail}"
