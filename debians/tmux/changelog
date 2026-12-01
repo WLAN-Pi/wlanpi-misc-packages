@@ -1,3 +1,9 @@
+tmux (3.8+wlanpi-1) trixie; urgency=medium
+
+  * tmux version 3.8+wlanpi-1
+
+ -- Josh Schmelzle <josh@joshschmelzle.com>  Tue, 01 Dec 2026 07:45:01 +0000
+
 tmux (3.8-1) unstable; urgency=medium
 
   [ Sébastien Delafond ]
