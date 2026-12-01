@@ -42,6 +42,7 @@ jobs:
     needs: matrix-prep
     name: Build package ${{ matrix.package }}+${{ matrix.distro }}+${{ matrix.arch }}
     runs-on: ubuntu-24.04-arm
+    environment: PACKAGECLOUD
 
     strategy:
       fail-fast: false
