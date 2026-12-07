@@ -1,0 +1,2 @@
+debian/helper-scripts/airodump-ng-oui-update usr/sbin/
+debian/wlanpi-aircrack-ng.pref etc/apt/preferences.d/

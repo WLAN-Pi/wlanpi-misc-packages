@@ -18,6 +18,7 @@ on:
           - tmux
           - wpasupplicant
           - hostapd
+          - aircrack-ng
         default: all
 
 permissions:
@@ -34,7 +35,7 @@ jobs:
       - id: set-matrix
         run: |
           if [ "${{ github.event.inputs.packages }}" = "all" ]; then
-            echo 'matrix={"package": ["iw", "wlanpi-linux-firmware", "iperf", "iperf3", "wavemon", "tmux", "wpasupplicant", "hostapd"], "distro": ["trixie"], "arch": ["arm64"]}' >> "$GITHUB_OUTPUT"
+            echo 'matrix={"package": ["iw", "wlanpi-linux-firmware", "iperf", "iperf3", "wavemon", "tmux", "wpasupplicant", "hostapd", "aircrack-ng"], "distro": ["trixie"], "arch": ["arm64"]}' >> "$GITHUB_OUTPUT"
           else
             echo 'matrix={"package": ["${{ github.event.inputs.packages }}"], "distro": ["trixie"], "arch": ["arm64"]}' >> "$GITHUB_OUTPUT"
           fi

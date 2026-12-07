@@ -46,6 +46,9 @@ expect "3.8+wlanpi-2" "3.8a" "<error>"
 expect "3.8+wlanpi-2" "3.8.a" "3.8.a+wlanpi-1"
 expect "3.8.a+wlanpi-1" "3.8.b" "3.8.b+wlanpi-1"
 expect "3.8.b+wlanpi-1" "3.9" "3.9+wlanpi-1"
+# A snapshot of an untagged commit, starting from Debian's snapshot changelog
+expect "1:1.7+git20230807.4bf83f1a-3" "1.7+git20261009.7e2256f3" "1:1.7+git20261009.7e2256f3+wlanpi-1"
+expect "1:1.7+git20261009.7e2256f3+wlanpi-1" "1.7+git20261009.7e2256f3" "1:1.7+git20261009.7e2256f3+wlanpi-2"
 # Errors
 expect "3.21+wlanpi-2" "3.20" "<error>"
 expect "3.21-2wlanpi1" "3.20" "<error>"
@@ -61,5 +64,6 @@ sorts "2.2.2+wlanpi-1" lt "2.2.3-1"
 sorts "2.2.2+wlanpi-1" lt "2.2.2.1-1"
 sorts "6.17+wlanpi-1" lt "6.18~rc1-1"
 sorts "3.8.a+wlanpi-1" gt "3.8a-1"
+sorts "1:1.7+git20261009.7e2256f3+wlanpi-1" gt "1:1.7+git20230807.4bf83f1a-3"
 
 exit "${fail}"

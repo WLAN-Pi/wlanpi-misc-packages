@@ -1,0 +1,48 @@
+Source: aircrack-ng
+Section: net
+Maintainer: Josh Schmelzle <josh@joshschmelzle.com>
+XSBC-Original-Maintainer: Debian Security Tools <team+pkg-security@tracker.debian.org>
+Homepage: https://www.aircrack-ng.org/
+Build-Depends: debhelper-compat (= 13),
+               dh-python,
+               libhwloc-dev,
+               libcmocka-dev,
+               libnl-genl-3-dev [linux-any],
+               libpcap0.8-dev,
+               libpcre2-dev,
+               libsqlite3-dev,
+			   libssl-dev,
+               pkgconf,
+               python3-all,
+               python3-setuptools,
+               zlib1g-dev
+Standards-Version: 4.7.4
+Vcs-Browser: https://salsa.debian.org/pkg-security-team/aircrack-ng
+Vcs-Git: https://salsa.debian.org/pkg-security-team/aircrack-ng.git
+
+Package: aircrack-ng
+Architecture: any
+Depends: ethtool,
+         hwloc,
+         iw [linux-any],
+         rfkill,
+         usbutils,
+         ${misc:Depends},
+         ${python3:Depends},
+         ${shlibs:Depends}
+Recommends: ieee-data, iproute2
+Suggests: gpsd,
+          wireless-tools [linux-any],
+Description: wireless WEP/WPA cracking utilities
+ aircrack-ng is an 802.11a/b/g WEP/WPA cracking program that can recover a
+ 40-bit, 104-bit, 256-bit or 512-bit WEP key once enough encrypted packets
+ have been gathered. Also it can attack WPA1/2 networks with some advanced
+ methods or simply by brute force.
+ .
+ It implements the standard FMS attack along with some optimizations,
+ thus making the attack much faster compared to other WEP cracking tools.
+ It can also fully use a multiprocessor system to its full power in order
+ to speed up the cracking process.
+ .
+ aircrack-ng is a fork of aircrack, as that project has been stopped by
+ the upstream maintainer.
