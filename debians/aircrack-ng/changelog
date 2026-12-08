@@ -1,0 +1,16 @@
+aircrack-ng (1:1.7+git20230807.4bf83f1a-3) unstable; urgency=medium
+
+  * Team upload.
+  * d/control:
+    - Move wireless-tools from Depends to Suggests. Thanks to Bastian Germann
+      for suggesting this fix (Closes: #1130489).
+    - Drop redundant 'Rules-Requires-Root: no'.
+    - Drop redundant 'Priority: optional'.
+    - Bump Standards-Version to 4.7.4.
+  * d/aircrack-ng.lintian-overrides: Deal with private shared libraries.
+  * d/watch: Update to version 5 format.
+  * d/copyright:
+    - In GPL licenses, replace FSF postal address by URL.
+    - Update packaging copyright entries.
+
+ -- Sven Geuer <sge@debian.org>  Thu, 07 May 2026 17:32:20 +0200

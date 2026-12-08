@@ -10,6 +10,7 @@
 /iperf
 /iperf3
 /hostapd
+/aircrack-ng
 /wpasupplicant
 /wlanpi-linux-firmware
 .DS_Store

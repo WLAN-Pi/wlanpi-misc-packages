@@ -2,7 +2,7 @@
 
 wlanpi-misc-packages builds packages for the WLAN Pi from newer upstream code
 than the Debian archive has: hostapd, wpasupplicant, iw, iperf, iperf3, tmux,
-wavemon and `wlanpi-linux-firmware`. Each package lives in
+wavemon, aircrack-ng and `wlanpi-linux-firmware`. Each package lives in
 `debians/<package>`, and `package.sh` builds them. The README covers local
 builds.
 
