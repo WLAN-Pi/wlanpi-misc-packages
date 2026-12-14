@@ -6,6 +6,8 @@ wavemon, aircrack-ng and `wlanpi-linux-firmware`. Each package lives in
 `debians/<package>`, and `package.sh` builds them. The README covers local
 builds.
 
+Follow the org-wide agent guidance in [WLAN-Pi/developers](https://github.com/WLAN-Pi/developers/blob/main/agents/AGENTS.md).
+
 ## Every change
 
 - Comments explain why, not what. Keep a comment only for what the code
